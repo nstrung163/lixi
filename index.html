@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lì Xì May Mắn - Xuân 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #C73866 0%, #F05454 50%, #FFAF00 100%);
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative elements */
+    body::before {
+      content: '🧧';
+      position: fixed;
+      top: 10%;
+      left: 5%;
+      font-size: 60px;
+      opacity: 0.2;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    body::after {
+      content: '🎊';
+      position: fixed;
+      bottom: 15%;
+      right: 8%;
+      font-size: 50px;
+      opacity: 0.2;
+      animation: float 5s ease-in-out infinite 1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .decoration {
+      position: fixed;
+      font-size: 40px;
+      opacity: 0.15;
+      pointer-events: none;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .left, .right {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .left {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right {
+      max-height: 650px;
+      overflow-y: auto;
+    }
+
+    /* Custom scrollbar */
+    .right::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .right::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .right::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F05454, #FFAF00);
+      border-radius: 10px;
+    }
+
+    h1 {
+      color: #C73866;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h2 {
+      color: #C73866;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #F05454;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 20px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    input {
+      padding: 15px 20px 15px 50px;
+      width: 100%;
+      border-radius: 15px;
+      border: 3px solid #FFAF00;
+      margin-bottom: 0;
+      font-size: 18px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      outline: none;
+      background: linear-gradient(135deg, #FFFFFF, #FFFEF9);
+      box-shadow: 0 4px 15px rgba(255, 175, 0, 0.2);
+    }
+
+    input:focus {
+      border-color: #F05454;
+      box-shadow: 0 0 20px rgba(240, 84, 84, 0.4), 0 5px 20px rgba(255, 175, 0, 0.3);
+      transform: scale(1.03);
+      background: #FFFFFF;
+    }
+
+    input::placeholder {
+      color: #FF9D9D;
+      font-weight: 500;
+    }
+
+    button {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #F05454, #C73866);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+      font-family: 'Quicksand', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(199, 56, 102, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #C73866, #F05454);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(199, 56, 102, 0.5);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #C73866;
+      padding: 20px;
+      background: linear-gradient(135deg, #FFF9E6, #FFE5E5);
+      border-radius: 15px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFAF00;
+    }
+
+    .wish {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: #555;
+      font-style: italic;
+      line-height: 1.6;
+      padding: 15px;
+      background: rgba(255, 175, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .jackpot {
+      color: #FFAF00 !important;
+      animation: glow 1s infinite alternate, shake 0.5s;
+      font-size: 1.7rem !important;
+    }
+
+    @keyframes glow {
+      from { 
+        text-shadow: 0 0 10px #FFAF00, 0 0 20px #FFD700; 
+      }
+      to { 
+        text-shadow: 0 0 20px #FFD700, 0 0 40px #FFA500; 
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    .history-item {
+      padding: 15px;
+      border-bottom: 2px solid #FFE5E5;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #FFFFFF, #FFF9E6);
+    }
+
+    .history-item:hover {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5E5);
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .history-name {
+      font-weight: 700;
+      color: #C73866;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .history-money {
+      font-weight: 700;
+      color: #F05454;
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+
+    .history-wish {
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* Modal/Popup Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #FFFFFF, #FFF9E6);
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 3px solid #FFAF00;
+      text-align: center;
+      animation: slideDown 0.4s ease;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #C73866;
+      transition: all 0.3s ease;
+      line-height: 1;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      background: rgba(199, 56, 102, 0.1);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      color: #C73866;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .modal-body {
+      margin: 25px 0;
+    }
+
+    .modal-user-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #F05454;
+      margin-bottom: 15px;
+    }
+
+    .modal-money {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #FFAF00;
+      margin: 20px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-wish {
+      font-size: 1.1rem;
+      color: #666;
+      font-style: italic;
+      line-height: 1.6;
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(255, 175, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .modal-button {
+      margin-top: 25px;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #F05454, #C73866);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      font-family: 'Quicksand', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(199, 56, 102, 0.4);
+    }
+
+    .modal-button:hover {
+      background: linear-gradient(135deg, #C73866, #F05454);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(199, 56, 102, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 968px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .right {
+        max-height: 500px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px;
+      }
+
+      .left, .right {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      input {
+        font-size: 16px;
+        padding: 12px 15px;
+      }
+
+      button {
+        padding: 12px 30px;
+        font-size: 16px;
+      }
+
+      .result {
+        font-size: 1.2rem;
+        padding: 15px;
+      }
+
+      .jackpot {
+        font-size: 1.4rem !important;
+      }
+
+      .wish {
+        font-size: 0.95rem;
+      }
+
+      .history-item {
+        padding: 12px;
+      }
+
+      body::before,
+      body::after {
+        font-size: 40px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="left">
+    <h1>🧧 Lì Xì May Mắn 🧧</h1>
+    <div class="subtitle">Xuân Bính Ngọ 2026 - Vạn Sự Như Ý!</div>
+
+    <div class="input-wrapper">
+      <span class="input-icon">👤</span>
+      <input 
+        type="text" 
+        id="username" 
+        placeholder="Nhập tên của bạn..." 
+        maxlength="30"
+        onkeypress="if(event.key === 'Enter') receiveLiXi()"
+        autocomplete="off"
+      />
+    </div>
+    <button onclick="receiveLiXi()">🎁 Nhận Lì Xì Ngay</button>
+
+    <div class="result" id="moneyResult"></div>
+    <div class="wish" id="wishResult"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+    <h2>🎊 Danh Sách May Mắn</h2>
+    <div id="historyList">
+      <div class="empty-history">Chưa có ai nhận lì xì. Hãy là người đầu tiên! 🎉</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Decorative elements -->
+<div class="decoration" style="top: 20%; right: 10%;">🎋</div>
+<div class="decoration" style="bottom: 25%; left: 10%; animation-delay: 2s;">🌸</div>
+<div class="decoration" style="top: 60%; right: 15%; animation-delay: 3s;">🎆</div>
+
+<!-- Modal Popup -->
+<div id="modal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div class="modal-title">🎊 Bạn Đã Nhận Lì Xì Rồi! 🎊</div>
+    <div class="modal-body">
+      <div class="modal-user-name" id="modalUserName"></div>
+      <div class="modal-money" id="modalMoney"></div>
+      <div class="modal-wish" id="modalWish"></div>
+    </div>
+    <button class="modal-button" onclick="closeModal()">Đã Hiểu</button>
+  </div>
+</div>
+
+<script>
+  function randomBetween(min, max) {
+    const minK = Math.ceil(min / 1000);
+    const maxK = Math.floor(max / 1000);
+    const valueK = Math.floor(Math.random() * (maxK - minK + 1)) + minK;
+    return valueK * 1000;
+  }
+
+  function getRandomMoney() {
+    const rand = Math.random() * 100;
+
+    if (rand < 1) {
+      return 100000; // 1% chance jackpot
+    } else if (rand < 4) {
+      return randomBetween(80000, 99000); // 3%
+    } else if (rand < 8) {
+      return randomBetween(70000, 80000); // 4%
+    } else if (rand < 13) {
+      return randomBetween(60000, 70000); // 5%
+    } else if (rand < 28) {
+      return randomBetween(50000, 60000); // 15%
+    } else if (rand < 48) {
+      return randomBetween(30000, 50000); // 20%
+    } else if (rand < 53) {
+      return randomBetween(1000, 10000); // 5% unlucky
+    } else {
+      return randomBetween(10000, 30000); // 47%
+    }
+  }
+
+  function getRandomWish(name) {
+    const wishes = [
+      `Chúc ${name} sự nghiệp thăng tiến, lương tăng đều đều 💼✨`,
+      `Chúc ${name} tuổi trẻ bứt phá mạnh mẽ, mọi ước mơ thành hiện thực 🚀`,
+      `Chúc ${name} deadline nhẹ nhàng, project thành công rực rỡ 🔥`,
+      `Chúc ${name} vừa có tiền vừa có tình, đủ đầy hạnh phúc ❤️💰`,
+      `Chúc ${name} mua nhà trước 30, sở hữu xe sang trước 35 🏠🚗`,
+      `Chúc ${name} năm nay deal lương gấp đôi, thưởng Tết gấp ba 😆💸`,
+      `Chúc ${name} luôn giữ nhiệt huyết và không bao giờ bỏ cuộc 💪🌟`,
+      `Chúc ${name} gặp nhiều may mắn, tránh xa rủi ro trong năm mới 🍀`,
+      `Chúc ${name} tình duyên viên mãn, tài lộc dồi dào 💑💎`,
+      `Chúc ${name} khỏe mạnh, hạnh phúc và thành công vượt bậc 🌈🎊`
+    ];
+
+    return wishes[Math.floor(Math.random() * wishes.length)];
+  }
+
+  // LocalStorage functions
+  function saveToLocalStorage(name, money, wish) {
+    let history = JSON.parse(localStorage.getItem('lixiHistory')) || [];
+    history.unshift({ name, money, wish, timestamp: Date.now() });
+    localStorage.setItem('lixiHistory', JSON.stringify(history));
+  }
+
+  function getFromLocalStorage() {
+    return JSON.parse(localStorage.getItem('lixiHistory')) || [];
+  }
+
+  function findUserInHistory(name) {
+    const history = getFromLocalStorage();
+    return history.find(item => item.name.toLowerCase() === name.toLowerCase());
+  }
+
+  // Modal functions
+  function showModal(name, money, wish) {
+    document.getElementById('modalUserName').innerHTML = `🧧 ${name}`;
+    document.getElementById('modalMoney').innerHTML = `${money.toLocaleString()} VNĐ`;
+    document.getElementById('modalWish').innerHTML = wish;
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+
+  // Close modal when clicking outside
+  document.addEventListener('click', function(e) {
+    const modal = document.getElementById('modal');
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  function receiveLiXi() {
+    const nameInput = document.getElementById("username");
+    const name = nameInput.value.trim();
+
+    if (!name) {
+      alert("⚠️ Vui lòng nhập tên của bạn!");
+      nameInput.focus();
+      return;
+    }
+
+    // Check if user already received lixi
+    const existingUser = findUserInHistory(name);
+    if (existingUser) {
+      showModal(existingUser.name, existingUser.money, existingUser.wish);
+      nameInput.value = "";
+      nameInput.focus();
+      return;
+    }
+
+    const money = getRandomMoney();
+    const wish = getRandomWish(name);
+
+    const moneyResult = document.getElementById("moneyResult");
+    const wishResult = document.getElementById("wishResult");
+
+    // Remove empty history message if exists
+    const emptyMsg = document.querySelector('.empty-history');
+    if (emptyMsg) {
+      emptyMsg.remove();
+    }
+
+    if (money === 100000) {
+      moneyResult.innerHTML = `🎉🎉🎉 ${name}, bạn trúng JACKPOT ${money.toLocaleString()} VNĐ 🎉🎉🎉`;
+      moneyResult.classList.add("jackpot");
+      // Trigger confetti effect (using emoji animation)
+      createConfetti();
+    } else if (money >= 70000) {
+      moneyResult.innerHTML = `🎊 ${name}, bạn nhận được ${money.toLocaleString()} VNĐ - Siêu may mắn! 🌟`;
+      moneyResult.classList.remove("jackpot");
+    } else if (money < 10000) {
+      moneyResult.innerHTML = `${name}, bạn nhận được ${money.toLocaleString()} VNĐ - Năm sau may mắn hơn nhé! 🍀`;
+      moneyResult.classList.remove("jackpot");
+    } else {
+      moneyResult.innerHTML = `🎁 ${name}, bạn nhận được ${money.toLocaleString()} VNĐ 🎁`;
+      moneyResult.classList.remove("jackpot");
+    }
+
+    wishResult.innerText = wish;
+
+    // Save to localStorage
+    saveToLocalStorage(name, money, wish);
+
+    // Add to displayed history
+    addToHistory(name, money, wish);
+
+    nameInput.value = "";
+    nameInput.focus();
+  }
+
+  function addToHistory(name, money, wish) {
+    const historyList = document.getElementById("historyList");
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.style.opacity = "0";
+    item.style.transform = "translateY(-20px)";
+
+    item.innerHTML = `
+      <div class="history-name">🧧 ${name}</div>
+      <div class="history-money">${money.toLocaleString()} VNĐ</div>
+      <div class="history-wish">${wish}</div>
+    `;
+
+    historyList.prepend(item);
+
+    // Animate in
+    setTimeout(() => {
+      item.style.transition = "all 0.5s ease";
+      item.style.opacity = "1";
+      item.style.transform = "translateY(0)";
+    }, 10);
+  }
+
+  function createConfetti() {
+    const emojis = ['🎉', '🎊', '✨', '🎆', '💰', '🧧'];
+    for (let i = 0; i < 15; i++) {
+      const confetti = document.createElement('div');
+      confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      confetti.style.position = 'fixed';
+      confetti.style.left = Math.random() * 100 + '%';
+      confetti.style.top = '-50px';
+      confetti.style.fontSize = '30px';
+      confetti.style.pointerEvents = 'none';
+      confetti.style.zIndex = '9999';
+      confetti.style.animation = `fall ${2 + Math.random() * 2}s linear`;
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }
+
+  // Add falling animation for confetti
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Load history from localStorage on page load
+  function loadHistoryFromStorage() {
+    const history = getFromLocalStorage();
+    const historyList = document.getElementById('historyList');
+    
+    if (history.length > 0) {
+      // Remove empty message
+      const emptyMsg = document.querySelector('.empty-history');
+      if (emptyMsg) {
+        emptyMsg.remove();
+      }
+      
+      // Display all history items
+      history.forEach(item => {
+        addToHistory(item.name, item.money, item.wish, false);
+      });
+    }
+  }
+
+  // Modified addToHistory to support loading without animation
+  function addToHistory(name, money, wish, animate = true) {
+    const historyList = document.getElementById("historyList");
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+    
+    if (animate) {
+      item.style.opacity = "0";
+      item.style.transform = "translateY(-20px)";
+    }
+
+    item.innerHTML = `
+      <div class="history-name">🧧 ${name}</div>
+      <div class="history-money">${money.toLocaleString()} VNĐ</div>
+      <div class="history-wish">${wish}</div>
+    `;
+
+    historyList.prepend(item);
+
+    // Animate in only for new items
+    if (animate) {
+      setTimeout(() => {
+        item.style.transition = "all 0.5s ease";
+        item.style.opacity = "1";
+        item.style.transform = "translateY(0)";
+      }, 10);
+    }
+  }
+
+  // Focus on input when page loads and load history
+  window.addEventListener('load', () => {
+    loadHistoryFromStorage();
+    document.getElementById('username').focus();
+  });
+</script>
+
+</body>
+</html>
