@@ -197,6 +197,34 @@
       transform: translateY(-1px);
     }
 
+    .reset-button {
+      padding: 12px 30px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #FF6B6B, #FFA500);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      font-family: 'Quicksand', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .reset-button:hover {
+      background: linear-gradient(135deg, #FFA500, #FF6B6B);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+    }
+
+    .reset-button:active {
+      transform: translateY(-1px);
+    }
+
     .result {
       margin-top: 30px;
       font-size: 1.5rem;
@@ -459,12 +487,22 @@
 
       input {
         font-size: 16px;
-        padding: 12px 15px;
+        padding: 12px 15px 12px 45px;
+      }
+
+      .input-icon {
+        left: 15px;
+        font-size: 18px;
       }
 
       button {
         padding: 12px 30px;
         font-size: 16px;
+      }
+
+      .reset-button {
+        padding: 10px 25px;
+        font-size: 14px;
       }
 
       .result {
@@ -498,6 +536,10 @@
       button {
         width: 100%;
       }
+
+      .reset-button {
+        width: 100%;
+      }
     }
 
   </style>
@@ -509,7 +551,7 @@
 
   <!-- LEFT PANEL -->
   <div class="left">
-    <h1>🧧 Lì Xì May Mắn 🧧</h1>
+    <h1>🧧 Trưng Lì Xì May Mắn 🧧</h1>
     <div class="subtitle">Xuân Bính Ngọ 2026 - Vạn Sự Như Ý!</div>
 
     <div class="input-wrapper">
@@ -532,9 +574,10 @@
   <!-- RIGHT PANEL -->
   <div class="right">
     <h2>🎊 Danh Sách May Mắn</h2>
-    <div id="historyList">
+    <div id="historyList" style="margin-top: 20px;">
       <div class="empty-history">Chưa có ai nhận lì xì. Hãy là người đầu tiên! 🎉</div>
     </div>
+    <button class="reset-button" onclick="resetAllLiXi()">🔄 Reset Tất Cả</button>
   </div>
 
 </div>
@@ -589,7 +632,7 @@
   }
 
   function getRandomWish(name) {
-    const wishes = [
+    const allWishes = [
       `Chúc ${name} sự nghiệp thăng tiến, lương tăng đều đều 💼✨`,
       `Chúc ${name} tuổi trẻ bứt phá mạnh mẽ, mọi ước mơ thành hiện thực 🚀`,
       `Chúc ${name} deadline nhẹ nhàng, project thành công rực rỡ 🔥`,
@@ -599,10 +642,62 @@
       `Chúc ${name} luôn giữ nhiệt huyết và không bao giờ bỏ cuộc 💪🌟`,
       `Chúc ${name} gặp nhiều may mắn, tránh xa rủi ro trong năm mới 🍀`,
       `Chúc ${name} tình duyên viên mãn, tài lộc dồi dào 💑💎`,
-      `Chúc ${name} khỏe mạnh, hạnh phúc và thành công vượt bậc 🌈🎊`
+      `Chúc ${name} khỏe mạnh, hạnh phúc và thành công vượt bậc 🌈🎊`,
+      `Chúc ${name} năm mới công việc thuận lợi, vạn sự như ý 🎯✨`,
+      `Chúc ${name} học hành tiến bộ, thi cử đạt kết quả cao 📚🏆`,
+      `Chúc ${name} gia đình sum vầy, hạnh phúc tràn đầy 👨‍👩‍👧‍👦💖`,
+      `Chúc ${name} luôn tươi trẻ, xinh đẹp và rạng rỡ 🌺✨`,
+      `Chúc ${name} công danh sự nghiệp phát triển vượt bậc 📈🎖️`,
+      `Chúc ${name} gặp nhiều quý nhân phù trợ, thuận buồm xuôi gió ⛵🌟`,
+      `Chúc ${name} tiền tài dồi dào, túi tiền luôn đầy ắp 💰🤑`,
+      `Chúc ${name} khỏe như trâu, vui như tết ngày nào cũng vậy 🐃😄`,
+      `Chúc ${name} tình yêu ngọt ngào, hạnh phúc bên người thương 💕🥰`,
+      `Chúc ${name} sang năm làm ăn phát đạt, tiền vào như nước 💸🌊`,
+      `Chúc ${name} mọi điều ước đều thành hiện thực, may mắn luôn đồng hành 🌠🎁`,
+      `Chúc ${name} sức khỏe dồi dào, tinh thần phấn chấn 💪😊`,
+      `Chúc ${name} công việc hanh thông, thăng tiến không ngừng 🪜⬆️`,
+      `Chúc ${name} gặp nhiều cơ hội tốt, nắm bắt thành công 🎯🏅`,
+      `Chúc ${name} luôn vui tươi, hạnh phúc tràn đầy 😃🎉`,
+      `Chúc ${name} an khang thịnh vượng, phú quý vinh hoa 🏛️👑`,
+      `Chúc ${name} học tập tốt, làm việc giỏi, yêu đương đẹp 📖💼💝`,
+      `Chúc ${name} mọi chuyện đều suôn sẻ, thuận lợi như ý muốn 🍀✅`,
+      `Chúc ${name} ngày càng xinh đẹp, thành công và giàu có 💎🌹`,
+      `Chúc ${name} tài lộc rủng rỉnh, sức khỏe dẻo dai 💵🏃`,
+      `Chúc ${name} gặp nhiều niềm vui, ít buồn phải lo 🎈😊`,
+      `Chúc ${name} tình cảm bền lâu, gia đạo yên vui 💑🏠`,
+      `Chúc ${name} vượt qua mọi thử thách, đạt được mục tiêu 🎯💪`,
+      `Chúc ${name} luôn tràn đầy năng lượng tích cực mỗi ngày ⚡😄`,
+      `Chúc ${name} công việc thuận lợi, tài chính dồi dào 💼💰`,
+      `Chúc ${name} tìm được công việc mơ ước, lương thưởng xứng đáng 🎯💵`,
+      `Chúc ${name} cuộc sống viên mãn, mọi điều như ý 🌈😌`,
+      `Chúc ${name} ngập tràn niềm vui, hạnh phúc mỗi phút giây ⏰💖`,
+      `Chúc ${name} sống khỏe, làm giàu, yêu nhiều và được yêu 💪💰❤️`,
+      `Chúc ${name} năm mới phát tài, phát lộc, phát tình yêu 🧧💕🎊`
     ];
 
-    return wishes[Math.floor(Math.random() * wishes.length)];
+    // Lấy danh sách lời chúc đã sử dụng
+    let usedWishes = JSON.parse(localStorage.getItem('usedWishes')) || [];
+    
+    // Lọc ra các lời chúc chưa sử dụng
+    let availableWishes = allWishes.filter((_, index) => !usedWishes.includes(index));
+    
+    // Nếu đã dùng hết, reset lại
+    if (availableWishes.length === 0) {
+      usedWishes = [];
+      availableWishes = allWishes;
+      localStorage.setItem('usedWishes', JSON.stringify([]));
+    }
+    
+    // Chọn ngẫu nhiên một lời chúc chưa dùng
+    const randomIndex = Math.floor(Math.random() * availableWishes.length);
+    const selectedWish = availableWishes[randomIndex];
+    
+    // Tìm index trong mảng gốc và đánh dấu đã sử dụng
+    const originalIndex = allWishes.indexOf(selectedWish);
+    usedWishes.push(originalIndex);
+    localStorage.setItem('usedWishes', JSON.stringify(usedWishes));
+    
+    return selectedWish;
   }
 
   // LocalStorage functions
@@ -753,6 +848,22 @@
     }
   `;
   document.head.appendChild(style);
+
+  // Reset all lixi history
+  function resetAllLiXi() {
+    if (confirm('🎊 Bạn có chắc muốn xóa toàn bộ lịch sử lì xì không?')) {
+      localStorage.removeItem('lixiHistory');
+      localStorage.removeItem('usedWishes');
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = '<div class="empty-history">Chưa có ai nhận lì xì. Hãy là người đầu tiên! 🎉</div>';
+      
+      // Clear result display
+      document.getElementById('moneyResult').innerHTML = '';
+      document.getElementById('wishResult').innerHTML = '';
+      
+      alert('✅ Đã reset toàn bộ lịch sử lì xì!');
+    }
+  }
 
   // Load history from localStorage on page load
   function loadHistoryFromStorage() {
